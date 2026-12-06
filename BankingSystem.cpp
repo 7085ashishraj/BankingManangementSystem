@@ -20,16 +20,42 @@ class BankAccount{
         cout<<"Balance: "<<balance<<endl;
     }
 
-    void setDetails(string name, int accountNo, int balance, string branchName){
+    //isse use karne me loophole hai, bcaz balance after withdrawl fir se initial jitna hi restore ho jaayga!!
+    //so better-use constructor
+
+    // void setDetails(string name, int accountNo, int balance, string branchName){
+    //     if(balance < 0){
+    //         cout<<"Invalid amount"<<endl;
+    //         return;
+    //     } 
+    //     this->name = name;
+    //     this->accountNo = accountNo;
+    //     this->balance = balance;
+    //     this->branchName = branchName;
+    // }
+
+    BankAccount(string name, int accountNo, int balance, string branchName){
         if(balance < 0){
-            cout<<"Invalid amount"<<endl;
-            return;
-        } 
+            throw invalid_argument("Invalid Initial Balance");
+        }
+
         this->name = name;
         this->accountNo = accountNo;
         this->balance = balance;
         this->branchName = branchName;
+
+        cout<< "Account Created Successfully"<<endl;
     }
+
+    //constructor with member initializer list
+    // BankAccount(string n, int a, int b, string brName):
+    // name(n),accountNo(a),balance(b), branchName(brName){}; 
+
+    ~BankAccount(){
+        cout << "Account object destroyed: "<<name <<endl;
+    }
+
+
 
     void deposit(int amount){
         if(amount <= 0){
@@ -68,13 +94,13 @@ class BankAccount{
 };
 
 int main(){
-    BankAccount acc1;
-    BankAccount acc2;
-    BankAccount acc3;
+    BankAccount acc1("Ashish", 5777, 50000, "Ludhiana");
+    BankAccount acc2("Ayush", 5778, 40000, "Delhi");
+    BankAccount acc3("Aditya", 5779, 50000, "Chandigarh");
 
-    acc1.setDetails("Ashish", 5777, 50000, "Ludhiana");
-    acc2.setDetails("Ayush", 5778, 40000, "Delhi");
-    acc3.setDetails("Aditya", 5779, 50000, "Chandigarh");
+    // acc1.setDetails("Ashish", 5777, 50000, "Ludhiana");
+    // acc2.setDetails("Ayush", 5778, 40000, "Delhi");
+    // acc3.setDetails("Aditya", 5779, 50000, "Chandigarh");
 
     // acc1.name = "Ashish";
     // acc1.accountNo = 5777;
@@ -103,13 +129,13 @@ int main(){
 
     acc1.deposit(10000);
     acc1.withdraw(5000);
-    acc1.deposit(-2000);
-    acc1.withdraw(100000);
-    acc1.withdraw(-500);
-    acc1.deposit(0);
-    acc1.withdraw(0);
-    acc1.withdraw(55000);
-    acc1.withdraw(1);
+    // acc1.deposit(-2000);
+    // acc1.withdraw(100000);
+    // acc1.withdraw(-500);
+    // acc1.deposit(0);
+    // acc1.withdraw(0);
+    // acc1.withdraw(55000);
+    // acc1.withdraw(1);
 
     //to verify if one transaction is not affecting other one
     cout << acc1.getBalance() << endl;
