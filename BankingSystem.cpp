@@ -7,6 +7,12 @@ class BankAccount{
     int accountNo = 0;
     int balance = 0;
     string branchName;
+
+    //using static data member
+    static int nextAccountNo;
+    static int totalAccounts;
+    static int activeAccounts;
+
     
     public:
     void displayDetails() const{
@@ -49,13 +55,19 @@ class BankAccount{
     // }
 
     //constructor with member initializer list
-    BankAccount(string n, int a, int b, string brName):
-    name(n),accountNo(a),balance(b), branchName(brName){
+    BankAccount(string n, int b, string brName):
+    name(n),balance(b), branchName(brName){
         if(b < 0) throw invalid_argument("Invalid Initial Balance");
-        cout<< "Account Created Successfully"<<endl;
+        
+        accountNo = nextAccountNo++;
+        totalAccounts++;
+        activeAccounts++;
+
+        cout<< "Account Created Successfully" << endl;
     }; 
 
     ~BankAccount(){
+        activeAccounts--;
         cout << "Account object destroyed: "<<name <<endl;
     }
 
@@ -102,12 +114,28 @@ class BankAccount{
     int getBalance() const{ //don't modify my balance so we use const just to make read-only function
         return balance;
     }
+
+    static int getTotalAccounts(){
+        return totalAccounts;
+    }
+
+    static int getActiveAccounts(){
+        return activeAccounts;
+    }
+
+    int getAccountNo() const{
+        return accountNo;
+    }
 };
 
+int BankAccount::nextAccountNo = 5777;
+int BankAccount::totalAccounts = 0;
+int BankAccount::activeAccounts = 0;
+
 int main(){
-    BankAccount acc1("Ashish", 5777, 50000, "Ludhiana");
-    BankAccount acc2("Ayush", 5778, 40000, "Delhi");
-    BankAccount acc3("Aditya", 5779, 50000, "Chandigarh");
+    BankAccount acc1("Ashish",  50000, "Ludhiana");
+    BankAccount acc2("Ayush",  40000, "Delhi");
+    BankAccount acc3("Aditya",  50000, "Chandigarh");
 
     
     acc1.showAddress();
@@ -120,6 +148,13 @@ int main(){
     .deposit(2000)
     .withdraw(7000)
     .showBalance();
+
+    cout<<acc1.getAccountNo()<<endl;
+    cout<<acc2.getAccountNo()<<endl;
+    cout<<acc3.getAccountNo()<<endl;
+
+    cout<<BankAccount::getTotalAccounts()<<endl;
+    cout<<BankAccount::getActiveAccounts()<<endl;
     
 
     //to verify if one transaction is not affecting other one
